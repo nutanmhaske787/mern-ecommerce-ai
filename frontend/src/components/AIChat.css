@@ -1,0 +1,320 @@
+
+/* Floating Chat Button */
+.ai-chat-button {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  border: none;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(37, 99, 235, 0.35);
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.ai-chat-button:hover {
+  background: #1d4ed8;
+  transform: scale(1.08);
+}
+
+/* Chat Window */
+.ai-chat-window {
+  position: fixed;
+  bottom: 105px;
+  right: 25px;
+  width: 360px;
+  height: 500px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+}
+
+/* Chat Header */
+.ai-chat-header {
+  background: #2563eb;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-chat-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.ai-chat-header p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.ai-chat-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Messages Area */
+.ai-chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+/* Message Bubble */
+.ai-message {
+  max-width: 85%;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ai-user-message {
+  background: #2563eb;
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 3px;
+}
+
+.ai-assistant-message {
+  background: white;
+  color: #1e293b;
+  margin-right: auto;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 3px;
+}
+
+.ai-message p {
+  margin: 5px 0;
+}
+
+.ai-message ul,
+.ai-message ol {
+  padding-left: 20px;
+}
+
+.ai-message h1,
+.ai-message h2,
+.ai-message h3 {
+  font-size: 15px;
+}
+
+/* Input Area */
+.ai-chat-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e2e8f0;
+  background: white;
+}
+
+.ai-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.ai-chat-input:focus {
+  border-color: #2563eb;
+}
+
+.ai-chat-send {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ai-chat-send:hover {
+  background: #1d4ed8;
+}
+
+.ai-chat-send:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .ai-chat-window {
+    width: calc(100% - 20px);
+    height: 70vh;
+    right: 10px;
+    bottom: 90px;
+  }
+
+  .ai-chat-button {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+/* Recommended Products */
+
+.ai-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ai-product-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.ai-product-image {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.ai-product-details h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #1e3a8a;
+}
+
+.ai-product-details p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* View Product Button */
+
+.ai-view-product {
+  margin-top: 8px;
+  padding: 8px 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.ai-view-product:hover {
+  background-color: #1d4ed8;
+}
+
+/* Add to Cart Button */
+
+.ai-add-to-cart {
+  margin-top: 8px;
+  margin-left: 5px;
+  padding: 8px 14px;
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.ai-add-to-cart:hover {
+  background-color: #15803d;
+}
+
+/* Suggested Questions */
+
+.ai-suggestions {
+  padding: 15px 5px;
+}
+
+.ai-suggestions p {
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 18px;
+}
+
+.ai-suggestions h4 {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ai-suggestion-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  color: #2563eb;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-suggestion-button:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+/* Header Actions */
+
+.ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-new-chat {
+  background: #ffffff;
+  color: #2563eb;
+  border: 1px solid #dbeafe;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ai-new-chat:hover {
+  background: #eff6ff;
+}
+
+.ai-new-chat:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
