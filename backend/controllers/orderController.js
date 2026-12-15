@@ -1,7 +1,7 @@
 
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
-const Product = require("../models/Product");
+const Product = require("../models/product");
 
 // Validate shipping address
 const validateShippingAddress = (shippingAddress) => {

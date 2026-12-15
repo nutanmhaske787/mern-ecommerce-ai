@@ -1,6 +1,6 @@
 
 const getGeminiAI = require("../config/gemini");
-const Product = require("../models/Product");
+const Product = require("../models/product");
 
 const chatWithAI = async (req, res) => {
   try {
