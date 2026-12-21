@@ -8,7 +8,7 @@ import Navbar from "./components/Navbar";
 
 import Home from "./components/Home";
 import Products from "./components/Products";
-import Cart from "./components/Cart";
+import Cart from "./components/cart";
 import ProductDetails from "./components/ProductDetails";
 import Checkout from "./components/Checkout";
 import Orders from "./components/Orders";
