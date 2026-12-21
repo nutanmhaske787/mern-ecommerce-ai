@@ -2,6 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function Register() {
   const [name, setName] = useState("");
@@ -19,19 +20,16 @@ function Register() {
     const trimmedName = name.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Name validation
     if (trimmedName.length < 2) {
       setError("Name must contain at least 2 characters.");
       return;
     }
 
-    // Email validation
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       setError("Please enter a valid email address.");
       return;
     }
 
-    // Password validation
     if (password.length < 8) {
       setError("Password must be at least 8 characters long.");
       return;
@@ -48,7 +46,7 @@ function Register() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/users/register",
+        `${API_URL}/api/users/register`,
         {
           name: trimmedName,
           email: normalizedEmail,

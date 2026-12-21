@@ -1,13 +1,15 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 import ProductCard from "./ProductCard";
+import API_URL from "../api";
 
 function Products({ addToCart }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/products")
+      .get(`${API_URL}/api/products`)
       .then((response) => {
         console.log(response.data);
         setProducts(response.data.products);

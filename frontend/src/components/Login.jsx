@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -26,39 +27,36 @@ function Login() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/users/login",
+        `${API_URL}/api/users/login`,
         {
           email: normalizedEmail,
           password,
         }
       );
 
-      // Save token and user details
       localStorage.setItem("token", response.data.token);
       localStorage.setItem(
         "user",
         JSON.stringify(response.data.user)
       );
 
-      // Notify Navbar that login status changed
       window.dispatchEvent(new Event("authChange"));
 
-      // Redirect according to user role
       if (response.data.user.role === "admin") {
         navigate("/admin");
       } else {
         navigate("/");
       }
     } catch (error) {
-  setError(
-    error.response?.status === 401
-      ? "Invalid email or password. Please try again."
-      : error.response?.data?.message ||
-          "Something went wrong. Please try again."
-  );
-} finally {
-  setLoading(false);
-}
+      setError(
+        error.response?.status === 401
+          ? "Invalid email or password. Please try again."
+          : error.response?.data?.message ||
+              "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -2,11 +2,11 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 
 function Checkout({ cart, clearCart }) {
   const navigate = useNavigate();
 
-  // Prevent duplicate order submissions
   const orderSubmitted = useRef(false);
 
   const [shippingAddress, setShippingAddress] = useState({
@@ -26,7 +26,6 @@ function Checkout({ cart, clearCart }) {
     0
   );
 
-  // Update shipping details
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -39,9 +38,7 @@ function Checkout({ cart, clearCart }) {
     setSuccess("");
   };
 
-  // Place order
   const handlePlaceOrder = async () => {
-    // Prevent duplicate requests
     if (orderSubmitted.current) {
       return;
     }
@@ -95,7 +92,6 @@ function Checkout({ cart, clearCart }) {
     }
 
     try {
-      // Lock before sending request
       orderSubmitted.current = true;
       setLoading(true);
 
@@ -114,7 +110,7 @@ function Checkout({ cart, clearCart }) {
       };
 
       const response = await axios.post(
-        "http://localhost:5000/api/orders",
+        `${API_URL}/api/orders`,
         orderData,
         {
           headers: {
@@ -127,10 +123,8 @@ function Checkout({ cart, clearCart }) {
 
       setSuccess("Order placed successfully!");
 
-      // Clear cart after successful order
       clearCart();
 
-      // Reset shipping details
       setShippingAddress({
         fullName: "",
         address: "",
@@ -138,7 +132,6 @@ function Checkout({ cart, clearCart }) {
         pincode: "",
       });
 
-      // Redirect to My Orders page
       navigate("/orders");
 
     } catch (error) {
@@ -147,7 +140,6 @@ function Checkout({ cart, clearCart }) {
         error.response?.data || error.message
       );
 
-      // Allow retry after failure
       orderSubmitted.current = false;
 
       setError(
@@ -164,7 +156,6 @@ function Checkout({ cart, clearCart }) {
     <div className="checkout-container">
       <h1>Checkout</h1>
 
-      {/* Order Summary */}
       <div className="checkout-section">
         <h2>Order Summary</h2>
 
@@ -193,7 +184,6 @@ function Checkout({ cart, clearCart }) {
         <h2>Total: ₹{totalPrice}</h2>
       </div>
 
-      {/* Shipping Details */}
       <div className="checkout-section">
         <h2>Shipping Details</h2>
 
@@ -252,7 +242,6 @@ function Checkout({ cart, clearCart }) {
         )}
       </div>
 
-      {/* Place Order */}
       <button
         className="place-order-button"
         onClick={handlePlaceOrder}

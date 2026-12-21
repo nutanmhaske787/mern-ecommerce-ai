@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import "../App.css";
 
 function ProductDetails({ addToCart }) {
@@ -11,7 +12,7 @@ function ProductDetails({ addToCart }) {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/products/${id}`)
+      .get(`${API_URL}/api/products/${id}`)
       .then((response) => {
         setProduct(response.data.product);
       })
@@ -29,7 +30,11 @@ function ProductDetails({ addToCart }) {
       <div className="product-details-card">
         <div className="product-details-image">
           <img
-            src={product.image || "/images/nike-air-max.jpg"}
+            src={
+              product.image?.startsWith("http")
+                ? product.image
+                : `${API_URL}${product.image || "/images/nike-air-max.jpg"}`
+            }
             alt={product.name}
           />
         </div>
@@ -49,7 +54,9 @@ function ProductDetails({ addToCart }) {
 
           <p>
             <strong>Stock:</strong>{" "}
-            {product.stock > 0 ? `${product.stock} available` : "Out of Stock"}
+            {product.stock > 0
+              ? `${product.stock} available`
+              : "Out of Stock"}
           </p>
 
           <button

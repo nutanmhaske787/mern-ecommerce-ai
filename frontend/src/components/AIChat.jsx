@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import API_URL from "../api";
 import "./AIChat.css";
 
 const AIChat = ({ addToCart }) => {
@@ -12,25 +13,19 @@ const AIChat = ({ addToCart }) => {
   const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Start a new conversation
   const startNewChat = () => {
     setMessages([]);
     setMessage("");
   };
 
-  // Send message to AI
   const sendMessage = async () => {
     if (!message.trim() || loading) return;
 
     const userMessage = message;
 
-    // Display customer message
     setMessages((prev) => [
       ...prev,
-      {
-        sender: "You",
-        text: userMessage,
-      },
+      { sender: "You", text: userMessage },
     ]);
 
     setMessage("");
@@ -38,7 +33,7 @@ const AIChat = ({ addToCart }) => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ai/chat",
+        `${API_URL}/api/ai/chat`,
         {
           method: "POST",
           headers: {
@@ -46,7 +41,6 @@ const AIChat = ({ addToCart }) => {
           },
           body: JSON.stringify({
             message: userMessage,
-
             history: messages.map((msg) => ({
               role: msg.sender === "You" ? "user" : "model",
               text: msg.text,
@@ -61,7 +55,6 @@ const AIChat = ({ addToCart }) => {
         throw new Error(data.message || "Something went wrong");
       }
 
-      // Display AI response and products
       setMessages((prev) => [
         ...prev,
         {
@@ -89,7 +82,6 @@ const AIChat = ({ addToCart }) => {
 
   return (
     <>
-      {/* Floating Chat Button */}
       {!isOpen && (
         <button
           className="ai-chat-button"
@@ -99,18 +91,14 @@ const AIChat = ({ addToCart }) => {
         </button>
       )}
 
-      {/* Chat Window */}
       {isOpen && (
         <div className="ai-chat-window">
-
-          {/* Chat Header */}
           <div className="ai-chat-header">
             <div>
               <h3>AI Shopping Assistant</h3>
               <p>How can I help you today?</p>
             </div>
 
-            {/* Header Actions */}
             <div className="ai-header-actions">
               <button
                 className="ai-new-chat"
@@ -129,14 +117,10 @@ const AIChat = ({ addToCart }) => {
             </div>
           </div>
 
-          {/* Chat Messages */}
           <div className="ai-chat-messages">
-
-            {/* Suggested Questions */}
             {messages.length === 0 && (
               <div className="ai-suggestions">
                 <p>Hello! 👋 How can I help you today?</p>
-
                 <h4>Try asking:</h4>
 
                 {[
@@ -156,7 +140,6 @@ const AIChat = ({ addToCart }) => {
               </div>
             )}
 
-            {/* Display Messages */}
             {messages.map((msg, index) => (
               <div
                 key={index}
@@ -166,14 +149,10 @@ const AIChat = ({ addToCart }) => {
                     : "ai-assistant-message"
                 }`}
               >
-                <ReactMarkdown>
-                  {msg.text}
-                </ReactMarkdown>
+                <ReactMarkdown>{msg.text}</ReactMarkdown>
 
-                {/* Recommended Product Cards */}
                 {msg.products && msg.products.length > 0 && (
                   <div className="ai-product-list">
-
                     {msg.products.map((product) => (
                       <div
                         className="ai-product-card"
@@ -183,7 +162,7 @@ const AIChat = ({ addToCart }) => {
                           src={
                             product.image?.startsWith("http")
                               ? product.image
-                              : `http://localhost:5000${product.image || ""}`
+                              : `${API_URL}${product.image || ""}`
                           }
                           alt={product.name}
                           className="ai-product-image"
@@ -191,9 +170,7 @@ const AIChat = ({ addToCart }) => {
 
                         <div className="ai-product-details">
                           <h4>{product.name}</h4>
-
                           <p>₹{product.price}</p>
-
                           <p>Stock: {product.stock}</p>
 
                           <button
@@ -214,22 +191,18 @@ const AIChat = ({ addToCart }) => {
                         </div>
                       </div>
                     ))}
-
                   </div>
                 )}
               </div>
             ))}
 
-            {/* Loading Message */}
             {loading && (
               <div className="ai-message ai-assistant-message">
                 AI is thinking...
               </div>
             )}
-
           </div>
 
-          {/* Chat Input */}
           <div className="ai-chat-input-area">
             <input
               className="ai-chat-input"
@@ -252,7 +225,6 @@ const AIChat = ({ addToCart }) => {
               {loading ? "..." : "Send"}
             </button>
           </div>
-
         </div>
       )}
     </>

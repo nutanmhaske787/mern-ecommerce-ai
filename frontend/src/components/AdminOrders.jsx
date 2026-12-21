@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -15,7 +16,7 @@ function AdminOrders() {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          "http://localhost:5000/api/orders/admin",
+          `${API_URL}/api/orders/admin`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -45,7 +46,7 @@ function AdminOrders() {
       const token = localStorage.getItem("token");
 
       const response = await axios.put(
-        `http://localhost:5000/api/orders/admin/${orderId}/status`,
+        `${API_URL}/api/orders/admin/${orderId}/status`,
         { status: newStatus },
         {
           headers: {
@@ -112,13 +113,8 @@ function AdminOrders() {
 
             <h4>Shipping Address</h4>
 
-            <p>
-              {order.shippingAddress?.fullName}
-            </p>
-
-            <p>
-              {order.shippingAddress?.address}
-            </p>
+            <p>{order.shippingAddress?.fullName}</p>
+            <p>{order.shippingAddress?.address}</p>
 
             <p>
               {order.shippingAddress?.city} -{" "}
@@ -136,9 +132,7 @@ function AdminOrders() {
                   </strong>
                 </p>
 
-                <p>
-                  Quantity: {item.quantity}
-                </p>
+                <p>Quantity: {item.quantity}</p>
 
                 <p>
                   Unit Price: ₹
@@ -147,9 +141,7 @@ function AdminOrders() {
               </div>
             ))}
 
-            <h4>
-              Total Amount: ₹{order.totalPrice}
-            </h4>
+            <h4>Total Amount: ₹{order.totalPrice}</h4>
 
             <p>
               <strong>Order Date:</strong>{" "}

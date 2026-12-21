@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function AdminDashboard() {
   const [products, setProducts] = useState([]);
@@ -28,7 +29,7 @@ function AdminDashboard() {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          "http://localhost:5000/api/products",
+          `${API_URL}/api/products`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -137,7 +138,7 @@ function AdminDashboard() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://localhost:5000/api/products",
+        `${API_URL}/api/products`,
         {
           name: name.trim(),
           price: Number(price),
@@ -199,7 +200,7 @@ function AdminDashboard() {
       const token = localStorage.getItem("token");
 
       const response = await axios.put(
-        `http://localhost:5000/api/products/${editingProductId}`,
+        `${API_URL}/api/products/${editingProductId}`,
         {
           name: name.trim(),
           price: Number(price),
@@ -246,7 +247,7 @@ function AdminDashboard() {
       const token = localStorage.getItem("token");
 
       await axios.delete(
-        `http://localhost:5000/api/products/${productId}`,
+        `${API_URL}/api/products/${productId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
